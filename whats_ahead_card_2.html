@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Ahead — Week 3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f5f3;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+  }
+
+  .card-shell {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 0.5px solid rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 900px;
+    padding: 2.75rem 3rem 2.25rem;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888780;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #2F3033;
+    margin-bottom: 6px;
+  }
+
+  .card-intro {
+    font-size: 17px;
+    color: #676D73;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .day-list {
+    border: 0.5px solid rgba(0,0,0,0.1);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .day-item {
+    border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  }
+
+  .day-item:last-child {
+    border-bottom: none;
+  }
+
+  .day-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: background 0.15s ease;
+  }
+
+  .day-trigger:hover .trigger-inner {
+    background: #fafafa;
+  }
+
+  .day-trigger.is-today .trigger-inner {
+    background: #f0f8fd;
+  }
+
+  .day-trigger.is-today:hover .trigger-inner {
+    background: #e8f4fc;
+  }
+
+  .today-bar {
+    width: 4px;
+    align-self: stretch;
+    background: #009FD9;
+    flex-shrink: 0;
+  }
+
+  .trigger-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    flex: 1;
+    transition: background 0.15s ease;
+  }
+
+  .day-tag {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888780;
+    min-width: 72px;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .day-trigger.is-today .day-tag {
+    color: #185FA5;
+  }
+
+  .day-main {
+    flex: 1;
+  }
+
+  .day-label {
+    font-size: 17px;
+    font-weight: 500;
+    color: #2F3033;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .today-pill {
+    font-size: 11px;
+    font-weight: 500;
+    background: #009FD9;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 3px 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .chevron {
+    font-size: 20px;
+    color: #B4B2A9;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .day-trigger[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .day-panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.25s ease;
+  }
+
+  .day-panel.is-open {
+    max-height: 300px;
+  }
+
+  .panel-inner {
+    padding: 0 24px 22px 116px;
+    font-size: 15px;
+    color: #676D73;
+    line-height: 1.65;
+  }
+
+  .panel-inner ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .panel-inner ul li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .panel-inner ul li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #009FD9;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .no-bar .trigger-inner {
+    padding-left: 28px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card-shell">
+  <p class="eyebrow">Week 3</p>
+  <h1 class="card-title">What's ahead</h1>
+  <p class="card-intro">Here's the shape of the week.</p>
+
+  <div class="day-list" role="list">
+
+    <div class="day-item" role="listitem">
+      <button class="day-trigger is-today" aria-expanded="false" aria-controls="panel-d6" id="trigger-d6">
+        <div class="today-bar"></div>
+        <div class="trigger-inner">
+          <span class="day-tag">Day 6</span>
+          <div class="day-main">
+            <span class="day-label">Lowe's fundamentals and first shadowing <span class="today-pill">today</span></span>
+          </div>
+          <i class="chevron">&#8964;</i>
+        </div>
+      </button>
+      <div class="day-panel" id="panel-d6" role="region" aria-labelledby="trigger-d6">
+        <div class="panel-inner">
+          <ul>
+            <li>Introduction to the Lowe's program — what it is, how it works, and what your role looks like</li>
+            <li>First shadowing sessions observing live Lowe's calls</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-item no-bar" role="listitem">
+      <button class="day-trigger" aria-expanded="false" aria-controls="panel-d7" id="trigger-d7">
+        <div class="trigger-inner">
+          <span class="day-tag">Day 7</span>
+          <div class="day-main">
+            <span class="day-label">Lowe's, Moen &amp; Samsung</span>
+          </div>
+          <i class="chevron">&#8964;</i>
+        </div>
+      </button>
+      <div class="day-panel" id="panel-d7" role="region" aria-labelledby="trigger-d7">
+        <div class="panel-inner">
+          <ul>
+            <li>Deeper Lowe's process and call handling</li>
+            <li>Moen and Samsung introduced as additional partner context</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-item no-bar" role="listitem">
+      <button class="day-trigger" aria-expanded="false" aria-controls="panel-d89" id="trigger-d89">
+        <div class="trigger-inner">
+          <span class="day-tag">Days 8–9</span>
+          <div class="day-main">
+            <span class="day-label">Reverse shadowing &amp; final assessment</span>
+          </div>
+          <i class="chevron">&#8964;</i>
+        </div>
+      </button>
+      <div class="day-panel" id="panel-d89" role="region" aria-labelledby="trigger-d89">
+        <div class="panel-inner">
+          <ul>
+            <li>You start taking the lead on calls with support nearby</li>
+            <li>Day 9 includes the final assessment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-item no-bar" role="listitem">
+      <button class="day-trigger" aria-expanded="false" aria-controls="panel-d10" id="trigger-d10">
+        <div class="trigger-inner">
+          <span class="day-tag">Day 10</span>
+          <div class="day-main">
+            <span class="day-label">Reverse shadowing &amp; graduation</span>
+          </div>
+          <i class="chevron">&#8964;</i>
+        </div>
+      </button>
+      <div class="day-panel" id="panel-d10" role="region" aria-labelledby="trigger-d10">
+        <div class="panel-inner">
+          <ul>
+            <li>Continued reverse shadowing — your last reps before going independent</li>
+            <li>Graduation and transition to live calls</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.day-trigger').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      var panelId = this.getAttribute('aria-controls');
+      var panel = document.getElementById(panelId);
+
+      document.querySelectorAll('.day-trigger').forEach(function(other) {
+        other.setAttribute('aria-expanded', 'false');
+        var otherId = other.getAttribute('aria-controls');
+        document.getElementById(otherId).classList.remove('is-open');
+      });
+
+      if (!expanded) {
+        this.setAttribute('aria-expanded', 'true');
+        panel.classList.add('is-open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
